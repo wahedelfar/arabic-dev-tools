@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نطق الحروف والأرقام — سلسلة خطواتي الأولى | ORVNZA Studio</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #fffdf5; color: #26306e; padding: 20px 14px 60px; }
+  header { text-align: center; margin-bottom: 8px; }
+  header h1 { font-size: 26px; color: #1b2a6b; }
+  header p { color: #5a64a0; margin-top: 6px; font-size: 15px; }
+  h2 { margin: 30px auto 12px; max-width: 720px; color: #1b2a6b; font-size: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; max-width: 720px; margin: 0 auto; }
+  .card { background: #fff; border: 2px solid #e3e7fa; border-radius: 16px; padding: 14px 10px; text-align: center; }
+  .card.hl { border-color: #f2a007; box-shadow: 0 0 0 3px #ffe9b8; }
+  .big { font-size: 52px; font-weight: 800; line-height: 1.15; }
+  .name { font-size: 17px; font-weight: 700; margin-top: 2px; }
+  .words { font-size: 13.5px; color: #5a64a0; margin-top: 4px; min-height: 18px; }
+  button.play { margin-top: 10px; background: #43b02a; color: #fff; border: 0; border-radius: 999px; padding: 9px 18px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  button.play:active { transform: scale(.97); }
+  .en { direction: ltr; }
+  footer { text-align: center; margin-top: 40px; color: #8a93c4; font-size: 13px; }
+  footer a { color: #3d9be9; text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔊 اسمع النطق الصحيح</h1>
+  <p>صفحة النطق المرافقة لكتب «سلسلة خطواتي الأولى» — اضغط زر التشغيل واسمع الحرف أو الرقم وكلماته</p>
+</header>
+
+<h2>الأرقام العربية ١–١٠</h2>
+<div class="grid" id="g-num"></div>
+
+<h2>الحروف العربية</h2>
+<div class="grid" id="g-letter"></div>
+
+<h2 class="en" style="text-align:left;direction:ltr">ABC Letters</h2>
+<div class="grid en" id="g-abc" dir="ltr"></div>
+
+<h2 class="en" style="text-align:left;direction:ltr">Numbers 1–10</h2>
+<div class="grid en" id="g-ennum" dir="ltr"></div>
+
+<footer>ORVNZA Studio — كل الكتب على <a href="https://hotgpt.pro/books/">hotgpt.pro/books</a></footer>
+
+<script>
+const COLORS = ["#f2604c","#0ea5a4","#f2a007","#3d9be9","#ec5fa8","#43b02a","#7c5cd6","#f97c1e","#e0487a","#2a9d8f"];
+const AR_NUM = [["١","واحد"],["٢","اثنان"],["٣","ثلاثة"],["٤","أربعة"],["٥","خمسة"],["٦","ستة"],["٧","سبعة"],["٨","ثمانية"],["٩","تسعة"],["١٠","عشرة"]];
+const AR_LETTERS = [
+["ا","ألف","أسد، أرنب، أناناس"],["ب","باء","بطة، باب، برتقال"],["ت","تاء","تفاح، تمر، تاج"],["ث","ثاء","ثعلب، ثوم، ثلج"],
+["ج","جيم","جمل، جزرة، جرس"],["ح","حاء","حصان، حليب، حمامة"],["خ","خاء","خبز، خروف، خيار"],["د","دال","دجاجة، دفتر، دار"],
+["ذ","ذال","ذرة، ذئب، ذهب"],["ر","راء","رجل، ريشة، رمل"],["ز","زاي","زهرة، زرافة، زيتون"],["س","سين","سمكة، سيارة، ساعة"],
+["ش","شين","شمس، شجرة، شمعة"],["ص","صاد","صقر، صابون، صحن"],["ض","ضاد","ضفدع، ضرس، ضوء"],["ط","طاء","طائرة، طماطم، طفل"],
+["ظ","ظاء","ظرف، ظل، ظبي"],["ع","عين","عين، عنب، عصفور"],["غ","غين","غيمة، غزال، غرفة"],["ف","فاء","فراولة، فيل، فأر"],
+["ق","قاف","قمر، قلم، قطة"],["ك","كاف","كتاب، كرة، كلب"],["ل","لام","ليمون، لبن، لعبة"],["م","ميم","موز، ماء، مدرسة"],
+["ن","نون","نجمة، نملة، نار"],["ه","هاء","هلال، هدية، هاتف"],["و","واو","وردة، ولد، وجه"],["ي","ياء","يد، يمامة، يقطين"]];
+const ABC = [
+["A","Apple, Ant, Airplane"],["B","Ball, Book, Bird"],["C","Cat, Car, Cake"],["D","Dog, Duck, Door"],
+["E","Egg, Elephant, Eye"],["F","Fish, Flower, Flag"],["G","Grapes, Goat, Guitar"],["H","Horse, House, Hat"],
+["I","Ice cream, Island, Insect"],["J","Juice, Jacket, Jelly"],["K","Kite, Key, Kangaroo"],["L","Lion, Lemon, Lamp"],
+["M","Moon, Monkey, Milk"],["N","Nose, Nest, Nut"],["O","Orange, Owl, Ocean"],["P","Penguin, Pen, Pineapple"],
+["Q","Queen, Question, Quilt"],["R","Rabbit, Rainbow, Ring"],["S","Sun, Star, Snake"],["T","Tiger, Tree, Train"],
+["U","Umbrella, Up, Unicorn"],["V","Violin, Van, Vegetables"],["W","Whale, Water, Window"],["X","X-ray, Box, Fox"],
+["Y","Yo-yo, Yak, Yellow"],["Z","Zebra, Zoo, Zero"]];
+const EN_NUM = [["1","One"],["2","Two"],["3","Three"],["4","Four"],["5","Five"],["6","Six"],["7","Seven"],["8","Eight"],["9","Nine"],["10","Ten"]];
+
+function speak(text, lang) {
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang; u.rate = 0.82;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0,2)));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) { alert("المتصفح لا يدعم النطق على هذا الجهاز"); }
+}
+function fill(id, items, prefix, lang, sayFn) {
+  const g = document.getElementById(id);
+  items.forEach((it, i) => {
+    const d = document.createElement("div");
+    d.className = "card"; d.id = prefix + (i + 1);
+    d.innerHTML = `<div class="big" style="color:${COLORS[i % 10]}">${it[0]}</div>
+      <div class="name">${it[1]}</div>
+      <div class="words">${it[2] || ""}</div>`;
+    const b = document.createElement("button");
+    b.className = "play"; b.textContent = "▶ اسمع النطق";
+    b.onclick = () => speak(sayFn(it), lang);
+    d.appendChild(b);
+    g.appendChild(d);
+  });
+}
+fill("g-num", AR_NUM, "num-", "ar-EG", it => "الرقم " + it[1]);
+fill("g-letter", AR_LETTERS, "letter-", "ar-EG", it => "حرف " + it[1] + ". " + it[2].replaceAll("، ", ". "));
+fill("g-abc", ABC, "abc-", "en-US", it => it[0] + ". " + it[2]);
+fill("g-ennum", EN_NUM, "en-num-", "en-US", it => it[1]);
+
+if (location.hash) {
+  const el = document.querySelector(location.hash);
+  if (el) { el.classList.add("hl"); setTimeout(() => el.scrollIntoView({behavior: "smooth", block: "center"}), 300); }
+}
+if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = () => {};
+</script>
+</body>
+</html>
