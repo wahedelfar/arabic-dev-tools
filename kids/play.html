@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>النسخة التفاعلية — حرف الباء | سلسلة خطواتي الأولى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; font-family:'Cairo',sans-serif; background:#fffdf5; color:#26306e; }
+  header { background:#0ea5a4; color:#fff; text-align:center; padding:18px 12px 14px; }
+  header h1 { margin:0; font-size:24px; font-weight:900; }
+  header p { margin:4px 0 0; font-size:14px; opacity:.92; }
+  .wrap { max-width:520px; margin:0 auto; padding:14px; }
+  .card { background:#fff; border:2px solid #e3e7f7; border-radius:18px; padding:16px; margin-bottom:16px; }
+  .card h2 { margin:0 0 4px; font-size:19px; font-weight:900; color:#1b2a6b; }
+  .card p.sub { margin:0 0 12px; font-size:13.5px; color:#6b7280; }
+  canvas#trace { width:100%; aspect-ratio:1; background:#fffdf5; border:2px dashed #c3c9e8; border-radius:14px; touch-action:none; display:block; }
+  .palette { display:flex; gap:8px; justify-content:center; margin:12px 0 4px; flex-wrap:wrap; }
+  .sw { width:38px; height:38px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 2px #d7dcf2; cursor:pointer; }
+  .sw.sel { box-shadow:0 0 0 3px #26306e; }
+  .row { display:flex; gap:8px; justify-content:center; margin-top:10px; flex-wrap:wrap; }
+  button.act { font-family:inherit; font-weight:700; font-size:15px; border:none; border-radius:999px; padding:10px 18px; background:#0ea5a4; color:#fff; cursor:pointer; }
+  button.act.ghost { background:#eef1fb; color:#26306e; }
+  svg text { font-family:'Cairo',sans-serif; }
+  .fillreg { cursor:pointer; stroke:#26306e; stroke-width:3; }
+  .opts { display:flex; gap:10px; justify-content:center; margin-top:12px; }
+  .opts button { font-family:inherit; font-size:22px; font-weight:900; width:58px; height:58px; border-radius:16px; border:2px solid #d7dcf2; background:#fff; color:#26306e; cursor:pointer; }
+  .letters { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:6px; }
+  .letters button { font-family:inherit; font-size:34px; font-weight:900; padding:14px 0; border-radius:16px; border:2px solid #d7dcf2; background:#fff; color:#26306e; cursor:pointer; }
+  .letters button.ok { background:#dcfce7; border-color:#43b02a; }
+  .letters button.bad { background:#fee2e2; border-color:#f2604c; }
+  .msg { text-align:center; font-weight:900; font-size:17px; min-height:26px; margin-top:10px; color:#43b02a; }
+  .apples { text-align:center; font-size:40px; letter-spacing:4px; min-height:56px; }
+  footer { text-align:center; color:#9aa3c7; font-size:12.5px; padding:8px 0 22px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📱 النسخة التفاعلية — حرف الباء</h1>
+  <p>جرّب بنفسك: تتبّع بصباعك، لوّن، عدّ، والعب — من غير طباعة</p>
+</header>
+<div class="wrap">
+
+  <div class="card">
+    <h2>✏️ ١- تتبّع حرف الباء بصباعك</h2>
+    <p class="sub">امشِ بصباعك فوق الحرف الشفاف لحد ما تلوّنه كله</p>
+    <canvas id="trace" width="640" height="640"></canvas>
+    <div class="palette" id="pal1"></div>
+    <div class="row">
+      <button class="act" onclick="speak('باء. بطة. باب. برتقال')">🔊 اسمع النطق</button>
+      <button class="act ghost" onclick="clearTrace()">مسح</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎨 ٢- لوّن السمكة</h2>
+    <p class="sub">اختار لون من تحت وبعدين دوس على أي جزء في السمكة</p>
+    <svg viewBox="0 0 200 130" style="width:100%">
+      <polygon class="fillreg" fill="#ffffff" points="140,65 182,38 182,92"/>
+      <ellipse class="fillreg" fill="#ffffff" cx="88" cy="65" rx="58" ry="40"/>
+      <path class="fillreg" fill="#ffffff" d="M95,32 Q108,65 95,98 L82,98 Q95,65 82,32 Z"/>
+      <path class="fillreg" fill="#ffffff" d="M118,36 Q128,65 118,94 L106,94 Q116,65 106,36 Z"/>
+      <polygon class="fillreg" fill="#ffffff" points="95,82 118,62 120,84"/>
+      <circle cx="55" cy="54" r="6" fill="#26306e"/>
+      <circle cx="30" cy="30" r="6" fill="#bfe3f7"/>
+      <circle cx="18" cy="14" r="4" fill="#bfe3f7"/>
+      <circle cx="42" cy="12" r="5" fill="#bfe3f7"/>
+    </svg>
+    <div class="palette" id="pal2"></div>
+  </div>
+
+  <div class="card">
+    <h2>🔢 ٣- عدّ التفاح</h2>
+    <p class="sub">فيه كام تفاحة؟ دوس على الرقم الصح</p>
+    <div class="apples" id="apples"></div>
+    <div class="opts" id="countOpts"></div>
+    <div class="msg" id="countMsg"></div>
+    <div class="row"><button class="act ghost" onclick="newCount()">سؤال جديد</button></div>
+  </div>
+
+  <div class="card">
+    <h2>🔤 ٤- فين حرف الباء؟</h2>
+    <p class="sub">دوس على حرف الباء من بين الحروف</p>
+    <div class="letters" id="letters"></div>
+    <div class="msg" id="findMsg"></div>
+    <div class="row"><button class="act ghost" onclick="newFind()">العب تاني</button></div>
+  </div>
+
+</div>
+<footer>سلسلة خطواتي الأولى · ORVNZA Studio — نسخة تجريبية تفاعلية</footer>
+
+<script>
+function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='ar-EG'; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+function praise(){ speak('أحسنت يا بطل'); }
+
+const COLORS=['#f2604c','#f97c1e','#f2a007','#43b02a','#0ea5a4','#3d9be9','#7c5cd6','#ec5fa8'];
+function makePalette(id, cb){
+  const el=document.getElementById(id);
+  COLORS.forEach((col,i)=>{
+    const d=document.createElement('div'); d.className='sw'+(i===4?' sel':''); d.style.background=col;
+    d.onclick=()=>{ el.querySelectorAll('.sw').forEach(s=>s.classList.remove('sel')); d.classList.add('sel'); cb(col); };
+    el.appendChild(d);
+  });
+}
+
+/* ---- 1) Tracing ---- */
+const cv=document.getElementById('trace'), ctx=cv.getContext('2d');
+let drawColor='#0ea5a4', drawing=false;
+function drawGuide(){
+  ctx.save(); ctx.clearRect(0,0,640,640);
+  ctx.font='900 380px Cairo, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillStyle='rgba(38,48,110,.14)'; ctx.fillText('ب',320,345);
+  ctx.restore();
+}
+function pos(e){ const r=cv.getBoundingClientRect(); return { x:(e.clientX-r.left)*640/r.width, y:(e.clientY-r.top)*640/r.height }; }
+cv.addEventListener('pointerdown',e=>{ drawing=true; const p=pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove',e=>{ if(!drawing) return; const p=pos(e);
+  ctx.globalCompositeOperation='source-over'; ctx.strokeStyle=drawColor; ctx.lineWidth=26; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.lineTo(p.x,p.y); ctx.stroke(); });
+cv.addEventListener('pointerup',()=>drawing=false);
+function clearTrace(){ drawGuide(); }
+makePalette('pal1',c=>drawColor=c);
+drawGuide();
+
+/* ---- 2) Coloring ---- */
+let fillColor='#0ea5a4';
+document.querySelectorAll('.fillreg').forEach(r=>r.addEventListener('click',()=>{ r.setAttribute('fill',fillColor); }));
+makePalette('pal2',c=>fillColor=c);
+
+/* ---- 3) Counting ---- */
+let answer=0;
+function newCount(){
+  answer=1+Math.floor(Math.random()*5);
+  document.getElementById('apples').textContent='🍎'.repeat(answer);
+  document.getElementById('countMsg').textContent='';
+  const box=document.getElementById('countOpts'); box.innerHTML='';
+  [1,2,3,4,5].forEach(n=>{ const b=document.createElement('button'); b.textContent=n;
+    b.onclick=()=>{ const m=document.getElementById('countMsg');
+      if(n===answer){ m.textContent='🎉 صح! أحسنت'; praise(); } else { m.style.color='#f2604c'; m.textContent='حاول تاني'; setTimeout(()=>m.style.color='#43b02a',600); } };
+    box.appendChild(b); });
+}
+newCount();
+
+/* ---- 4) Find the letter ---- */
+function newFind(){
+  const pool=['ب','ز','ش','ك','ذ','س'];
+  const grid=document.getElementById('letters'); grid.innerHTML='';
+  document.getElementById('findMsg').textContent='';
+  pool.sort(()=>Math.random()-.5).forEach(L=>{
+    const b=document.createElement('button'); b.textContent=L;
+    b.onclick=()=>{ const m=document.getElementById('findMsg');
+      if(L==='ب'){ b.classList.add('ok'); m.textContent='🎉 لقيته! ده حرف الباء'; praise(); }
+      else { b.classList.add('bad'); m.textContent=''; speak('حاول تاني'); } };
+    grid.appendChild(b);
+  });
+}
+newFind();
+</script>
+</body>
+</html>
