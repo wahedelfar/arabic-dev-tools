@@ -4,6 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg)](LICENSE)
 [![Live](https://img.shields.io/badge/Live-arabic--dev--tools.vercel.app-gold)](https://arabic-dev-tools.vercel.app)
 
+![أدوات المطور العربي — ١٢ أداة مجانية في متصفحك](docs/social-preview.png)
+
 **١٢ أداة عملية مجانية ومفتوحة المصدر — معمولة للعربي من الأول، وبتشتغل كلها في المتصفح من غير سيرفر.**
 
 جرّبها حيّة: **https://arabic-dev-tools.vercel.app**
