@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة العمر بالميلادي والهجري | أدوات المطور العربي</title>
+<meta name="description" content="اعرف عمرك بالظبط: سنين وشهور وأيام بالميلادي، وتاريخ ميلادك بالهجري، واتولدت يوم إيه.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حاسبة العمر بالميلادي والهجري | أدوات المطور العربي">
+<meta property="og:description" content="اعرف عمرك بالظبط: سنين وشهور وأيام بالميلادي، وتاريخ ميلادك بالهجري، واتولدت يوم إيه.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../index.html">🧰 أدوات <span class="gold-text">المطور العربي</span></a>
+<a class="btn btn-ghost btn-sm" href="https://github.com/wahedelfar/arabic-dev-tools" target="_blank" rel="noopener">⭐ GitHub</a>
+</div></div>
+
+<div class="wrap">
+<div class="tool-head"><h1>حاسبة العمر بالميلادي والهجري</h1><p>اعرف عمرك بالظبط: سنين وشهور وأيام بالميلادي، وتاريخ ميلادك بالهجري، واتولدت يوم إيه.</p></div>
+<div class="panel">
+<label>تاريخ ميلادك</label>
+<input type="date" id="dob">
+<div class="btns"><button class="btn btn-gold" onclick="calcAge()">احسب عمري 🎂</button></div>
+<div class="stat-grid" id="agegrid" style="display:none">
+<div class="stat"><div class="n" id="a_y">0</div><div class="l">سنة</div></div>
+<div class="stat"><div class="n" id="a_m">0</div><div class="l">شهر</div></div>
+<div class="stat"><div class="n" id="a_d">0</div><div class="l">يوم</div></div>
+<div class="stat"><div class="n" id="a_days">0</div><div class="l">إجمالي أيام</div></div>
+<div class="stat"><div class="n" id="a_dow" style="font-size:1.05rem;padding-top:8px">—</div><div class="l">اتولدت يوم</div></div>
+<div class="stat"><div class="n" id="a_hijri" style="font-size:1.05rem;padding-top:8px">—</div><div class="l">ميلادك بالهجري</div></div>
+</div>
+<div class="err" id="err"></div>
+<div class="result" id="result"></div>
+</div>
+<div class="how"><h2>إزاي تستخدمها؟</h2><p>اختار تاريخ ميلادك واضغط احسب. هتعرف عمرك الدقيق وإجمالي أيامك ويوم ميلادك في الأسبوع وتاريخك بالهجري.</p>
+<p style="margin-top:10px"><a href="../../index.html">← كل الأدوات</a></p></div>
+</div>
+<script>
+function showErr(m){var e=document.getElementById('err');e.textContent=m;e.classList.add('show');document.getElementById('result').classList.remove('show');}
+function showRes(h){var r=document.getElementById('result');r.innerHTML=h;r.classList.add('show');document.getElementById('err').classList.remove('show');}
+function copyTxt(t,btn){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='اتنسخ ✓';setTimeout(function(){btn.textContent=o},1500);}});}
+
+function calcAge(){var v=document.getElementById('dob').value;if(!v)return showErr('اختار تاريخ ميلادك الأول');var b=new Date(v+'T12:00:00');var now=new Date();if(b>now)return showErr('التاريخ ده في المستقبل');var y=now.getFullYear()-b.getFullYear();var m=now.getMonth()-b.getMonth();var d=now.getDate()-b.getDate();if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}document.getElementById('a_y').textContent=y;document.getElementById('a_m').textContent=m;document.getElementById('a_d').textContent=d;document.getElementById('a_days').textContent=Math.floor((now-b)/86400000).toLocaleString('ar-EG');document.getElementById('a_dow').textContent=b.toLocaleDateString('ar-EG',{weekday:'long'});document.getElementById('a_hijri').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(b);document.getElementById('agegrid').style.display='grid';showRes('🎂 عمرك: <b>'+y+' سنة و'+m+' شهر و'+d+' يوم</b>')}
+
+</script>
+
+<footer><div class="wrap">
+<div class="brand">أدوات المطور العربي</div>
+<p style="margin-top:6px">أدوات مجانية مفتوحة المصدر — بتشتغل بالكامل في متصفحك، من غير سيرفر ومن غير ما بياناتك تخرج من جهازك.</p>
+<p style="margin-top:6px">© ORVNZA Studio ٢٠٢٦ — رخصة MIT · <a href="https://github.com/wahedelfar/arabic-dev-tools">المستودع على GitHub</a></p>
+</div></footer>
+</body>
+</html>

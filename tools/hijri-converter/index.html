@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محوّل التاريخ الهجري والميلادي | أدوات المطور العربي</title>
+<meta name="description" content="حوّل أي تاريخ بين الهجري والميلادي فورًا وبدقة، من غير ما تتصل بأي سيرفر.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="محوّل التاريخ الهجري والميلادي | أدوات المطور العربي">
+<meta property="og:description" content="حوّل أي تاريخ بين الهجري والميلادي فورًا وبدقة، من غير ما تتصل بأي سيرفر.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../index.html">🧰 أدوات <span class="gold-text">المطور العربي</span></a>
+<a class="btn btn-ghost btn-sm" href="https://github.com/wahedelfar/arabic-dev-tools" target="_blank" rel="noopener">⭐ GitHub</a>
+</div></div>
+
+<div class="wrap">
+<div class="tool-head"><h1>محوّل التاريخ الهجري والميلادي</h1><p>حوّل أي تاريخ بين الهجري والميلادي فورًا وبدقة، من غير ما تتصل بأي سيرفر.</p></div>
+<div class="panel">
+<div class="row">
+<div><label>من ميلادي إلى هجري</label><input type="date" id="gdate">
+<div class="btns"><button class="btn btn-gold" onclick="g2h()">حوّل لميلادي ← هجري</button></div></div>
+</div>
+<hr style="border-color:var(--line);margin:18px 0">
+<label>من هجري إلى ميلادي</label>
+<div class="row">
+<div><label>اليوم</label><input type="number" id="hd" min="1" max="30" placeholder="١"></div>
+<div><label>الشهر (١-١٢)</label><input type="number" id="hm" min="1" max="12" placeholder="٩"></div>
+<div><label>السنة الهجرية</label><input type="number" id="hy" min="1" max="1600" placeholder="١٤٤٧"></div>
+</div>
+<div class="btns"><button class="btn btn-gold" onclick="h2g()">حوّل لهجري ← ميلادي</button></div>
+<div class="err" id="err"></div>
+<div class="result" id="result"></div>
+</div>
+<div class="how"><h2>إزاي تستخدمها؟</h2><p>اختار التاريخ الميلادي من المنتقي واضغط تحويل، أو اكتب التاريخ الهجري (يوم/شهر/سنة) للتحويل العكسي. التحويل بيتم بتقويم أم القرى المدمج في متصفحك.</p>
+<p style="margin-top:10px"><a href="../../index.html">← كل الأدوات</a></p></div>
+</div>
+<script>
+function showErr(m){var e=document.getElementById('err');e.textContent=m;e.classList.add('show');document.getElementById('result').classList.remove('show');}
+function showRes(h){var r=document.getElementById('result');r.innerHTML=h;r.classList.add('show');document.getElementById('err').classList.remove('show');}
+function copyTxt(t,btn){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='اتنسخ ✓';setTimeout(function(){btn.textContent=o},1500);}});}
+
+var islamicFmt=new Intl.DateTimeFormat('en-u-ca-islamic',{day:'numeric',month:'numeric',year:'numeric'});
+var HNAMES=['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الثانية','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+function g2hParts(date){var p={};islamicFmt.formatToParts(date).forEach(function(x){if(x.type==='day'||x.type==='month'||x.type==='year')p[x.type]=parseInt(x.value)});return p}
+function g2h(){var v=document.getElementById('gdate').value;if(!v)return showErr('اختار التاريخ الميلادي الأول');var d=new Date(v+'T12:00:00');var p=g2hParts(d);showRes('📅 التاريخ الهجري: <b>'+p.day+' '+HNAMES[p.month-1]+' '+p.year+'هـ</b>')}
+function h2g(){var y=+document.getElementById('hy').value,m=+document.getElementById('hm').value,d=+document.getElementById('hd').value;if(!y||!m||!d)return showErr('اكتب اليوم والشهر والسنة الهجرية');var est=new Date(Date.UTC(622,6,19,12)+Math.round(((y-1)*354.367+(m-1)*29.53+(d-1))*86400000));function cmp(dt){var p=g2hParts(dt);return(p.year-y)*10000+(p.month-m)*100+(p.day-d)}var g=0;while(cmp(est)>0&&g++<600)est.setUTCDate(est.getUTCDate()-1);g=0;while(cmp(est)<0&&g++<600)est.setUTCDate(est.getUTCDate()+1);var p=g2hParts(est);if(p.year!==y||p.month!==m||p.day!==d)return showErr('التاريخ ده مش موجود في التقويم الهجري — الشهر ده ممكن يكون ٢٩ يوم بس');var out=est.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});showRes('📅 التاريخ الميلادي: <b>'+out+'</b>')}
+
+</script>
+
+<footer><div class="wrap">
+<div class="brand">أدوات المطور العربي</div>
+<p style="margin-top:6px">أدوات مجانية مفتوحة المصدر — بتشتغل بالكامل في متصفحك، من غير سيرفر ومن غير ما بياناتك تخرج من جهازك.</p>
+<p style="margin-top:6px">© ORVNZA Studio ٢٠٢٦ — رخصة MIT · <a href="https://github.com/wahedelfar/arabic-dev-tools">المستودع على GitHub</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منسّق ومحقّق JSON | أدوات المطور العربي</title>
+<meta name="description" content="نسّق أي JSON وخلّيه مقروء، أو اضغطه في سطر واحد، واكتشف الأخطاء فورًا — كل ده في متصفحك.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="منسّق ومحقّق JSON | أدوات المطور العربي">
+<meta property="og:description" content="نسّق أي JSON وخلّيه مقروء، أو اضغطه في سطر واحد، واكتشف الأخطاء فورًا — كل ده في متصفحك.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../index.html">🧰 أدوات <span class="gold-text">المطور العربي</span></a>
+<a class="btn btn-ghost btn-sm" href="https://github.com/wahedelfar/arabic-dev-tools" target="_blank" rel="noopener">⭐ GitHub</a>
+</div></div>
+
+<div class="wrap">
+<div class="tool-head"><h1>منسّق ومحقّق JSON</h1><p>نسّق أي JSON وخلّيه مقروء، أو اضغطه في سطر واحد، واكتشف الأخطاء فورًا — كل ده في متصفحك.</p></div>
+<div class="panel">
+<label>حط الـ JSON هنا</label>
+<textarea id="inp" class="ltr" placeholder='{"name":"أحمد","skills":["js","python"]}'></textarea>
+<div class="row">
+<div><label>المسافة البادئة</label><select id="indent"><option value="2">مسافتين</option><option value="4">٤ مسافات</option></select></div>
+<div><label style="visibility:hidden">خيارات</label><div class="checks"><label><input type="checkbox" id="sortk"> ترتيب المفاتيح أبجديًا</label></div></div>
+</div>
+<div class="btns">
+<button class="btn btn-gold" onclick="fmt()">تنسيق ✨</button>
+<button class="btn btn-ghost" onclick="minify()">ضغط</button>
+<button class="btn btn-ghost" onclick="validate()">تحقق بس</button>
+<button class="btn btn-ghost" onclick="copyOut(this)">نسخ النتيجة</button>
+</div>
+<label>النتيجة</label>
+<pre class="ltr" id="out">النتيجة هتظهر هنا…</pre>
+<div class="err" id="err"></div>
+<div class="result" id="result"></div>
+</div>
+<div class="how"><h2>إزاي تستخدمها؟</h2><p>الصق أي JSON — من API أو ملف إعدادات — واضغط «تنسيق». لو فيه غلطة، الرسالة هتقولك مكانها. «ترتيب المفاتيح» مفيد لمقارنة ملفين.</p>
+<p style="margin-top:10px"><a href="../../index.html">← كل الأدوات</a></p></div>
+</div>
+<script>
+function showErr(m){var e=document.getElementById('err');e.textContent=m;e.classList.add('show');document.getElementById('result').classList.remove('show');}
+function showRes(h){var r=document.getElementById('result');r.innerHTML=h;r.classList.add('show');document.getElementById('err').classList.remove('show');}
+function copyTxt(t,btn){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='اتنسخ ✓';setTimeout(function(){btn.textContent=o},1500);}});}
+
+var lastOut='';
+function sortDeep(o){if(Array.isArray(o))return o.map(sortDeep);if(o&&typeof o==='object'){var r={};Object.keys(o).sort().forEach(function(k){r[k]=sortDeep(o[k])});return r}return o}
+function parseInp(){var v=document.getElementById('inp').value.trim();if(!v)throw new Error('حط JSON الأول');return JSON.parse(v)}
+function fmt(){try{var o=parseInp();if(document.getElementById('sortk').checked)o=sortDeep(o);lastOut=JSON.stringify(o,null,+document.getElementById('indent').value);document.getElementById('out').textContent=lastOut;showRes('✅ JSON سليم واتنسق')}catch(e){showErr('❌ خطأ في الـ JSON: '+e.message)}}
+function minify(){try{var o=parseInp();lastOut=JSON.stringify(o);document.getElementById('out').textContent=lastOut;showRes('✅ اتضغط في '+lastOut.length+' حرف')}catch(e){showErr('❌ خطأ في الـ JSON: '+e.message)}}
+function validate(){try{parseInp();showRes('✅ الـ JSON سليم ١٠٠٪')}catch(e){showErr('❌ خطأ: '+e.message)}}
+function copyOut(b){if(lastOut)copyTxt(lastOut,b);else showErr('نسّق الأول عشان يكون فيه نتيجة تتنسخ')}
+
+</script>
+
+<footer><div class="wrap">
+<div class="brand">أدوات المطور العربي</div>
+<p style="margin-top:6px">أدوات مجانية مفتوحة المصدر — بتشتغل بالكامل في متصفحك، من غير سيرفر ومن غير ما بياناتك تخرج من جهازك.</p>
+<p style="margin-top:6px">© ORVNZA Studio ٢٠٢٦ — رخصة MIT · <a href="https://github.com/wahedelfar/arabic-dev-tools">المستودع على GitHub</a></p>
+</div></footer>
+</body>
+</html>

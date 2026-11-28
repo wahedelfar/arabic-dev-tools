@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولّد أكواد QR | أدوات المطور العربي</title>
+<meta name="description" content="اعمل QR Code لأي رابط أو نص أو رقم واتساب في ثواني، وحمّله PNG بجودة عالية للطباعة.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مولّد أكواد QR | أدوات المطور العربي">
+<meta property="og:description" content="اعمل QR Code لأي رابط أو نص أو رقم واتساب في ثواني، وحمّله PNG بجودة عالية للطباعة.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../index.html">🧰 أدوات <span class="gold-text">المطور العربي</span></a>
+<a class="btn btn-ghost btn-sm" href="https://github.com/wahedelfar/arabic-dev-tools" target="_blank" rel="noopener">⭐ GitHub</a>
+</div></div>
+
+<div class="wrap">
+<div class="tool-head"><h1>مولّد أكواد QR</h1><p>اعمل QR Code لأي رابط أو نص أو رقم واتساب في ثواني، وحمّله PNG بجودة عالية للطباعة.</p></div>
+<div class="panel">
+<script src="../../assets/qrcode.min.js"></script>
+<label>النص أو الرابط</label>
+<input type="text" id="qrtxt" placeholder="https://example.com أو أي نص">
+<div class="row">
+<div><label>حجم الصورة</label><select id="qrsize"><option value="256">256px</option><option value="512" selected>512px</option><option value="1024">1024px</option></select></div>
+<div><label>لون الكود</label><input type="text" id="qrcolor" value="#0a1130" class="ltr"></div>
+</div>
+<div class="btns"><button class="btn btn-gold" onclick="makeQR()">اعمل الكود 🔳</button>
+<button class="btn btn-ghost" id="dlbtn" style="display:none" onclick="dlQR(this)">تحميل PNG</button></div>
+<div style="text-align:center;margin-top:14px"><canvas id="qrcv" width="0" height="0" style="background:#fff;border-radius:12px"></canvas></div>
+<div class="err" id="err"></div>
+<div class="result" id="result"></div>
+</div>
+<div class="how"><h2>إزاي تستخدمها؟</h2><p>اكتب الرابط (أو رقم واتساب بصيغة https://wa.me/2010xxxxxxxx) واضغط «اعمل الكود»، وبعدين حمّل الـ PNG واطبعه أو حطه في تصميمك.</p>
+<p style="margin-top:10px"><a href="../../index.html">← كل الأدوات</a></p></div>
+</div>
+<script>
+function showErr(m){var e=document.getElementById('err');e.textContent=m;e.classList.add('show');document.getElementById('result').classList.remove('show');}
+function showRes(h){var r=document.getElementById('result');r.innerHTML=h;r.classList.add('show');document.getElementById('err').classList.remove('show');}
+function copyTxt(t,btn){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='اتنسخ ✓';setTimeout(function(){btn.textContent=o},1500);}});}
+
+function makeQR(){var t=document.getElementById('qrtxt').value.trim();if(!t)return showErr('اكتب النص أو الرابط الأول');try{var qr=qrcode(0,'M');qr.addData(t);qr.make();var n=qr.getModuleCount();var size=+document.getElementById('qrsize').value;var cell=Math.floor(size/n);var real=cell*n;var cv=document.getElementById('qrcv');cv.width=real;cv.height=real;var ctx=cv.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,real,real);ctx.fillStyle=document.getElementById('qrcolor').value||'#000000';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(qr.isDark(r,c))ctx.fillRect(c*cell,r*cell,cell,cell);document.getElementById('dlbtn').style.display='inline-block';showRes('✅ الكود جاهز — '+n+'×'+n+' وحدة')}catch(e){showErr('النص طويل على QR واحد — قصّره شوية')}}
+function dlQR(b){var a=document.createElement('a');a.download='qr-code.png';a.href=document.getElementById('qrcv').toDataURL('image/png');a.click()}
+
+</script>
+
+<footer><div class="wrap">
+<div class="brand">أدوات المطور العربي</div>
+<p style="margin-top:6px">أدوات مجانية مفتوحة المصدر — بتشتغل بالكامل في متصفحك، من غير سيرفر ومن غير ما بياناتك تخرج من جهازك.</p>
+<p style="margin-top:6px">© ORVNZA Studio ٢٠٢٦ — رخصة MIT · <a href="https://github.com/wahedelfar/arabic-dev-tools">المستودع على GitHub</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عدّاد الكلمات والحروف | أدوات المطور العربي</title>
+<meta name="description" content="احسب كلمات وحروف وجمل أي نص عربي أو إنجليزي، واعرف وقت قراءته — للمقالات والأبحاث والتقارير.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="عدّاد الكلمات والحروف | أدوات المطور العربي">
+<meta property="og:description" content="احسب كلمات وحروف وجمل أي نص عربي أو إنجليزي، واعرف وقت قراءته — للمقالات والأبحاث والتقارير.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../index.html">🧰 أدوات <span class="gold-text">المطور العربي</span></a>
+<a class="btn btn-ghost btn-sm" href="https://github.com/wahedelfar/arabic-dev-tools" target="_blank" rel="noopener">⭐ GitHub</a>
+</div></div>
+
+<div class="wrap">
+<div class="tool-head"><h1>عدّاد الكلمات والحروف</h1><p>احسب كلمات وحروف وجمل أي نص عربي أو إنجليزي، واعرف وقت قراءته — للمقالات والأبحاث والتقارير.</p></div>
+<div class="panel">
+<label>الصق النص هنا</label>
+<textarea id="txt" style="min-height:190px" placeholder="اكتب أو الصق نصك…"></textarea>
+<div class="stat-grid">
+<div class="stat"><div class="n" id="s_words">0</div><div class="l">كلمة</div></div>
+<div class="stat"><div class="n" id="s_chars">0</div><div class="l">حرف</div></div>
+<div class="stat"><div class="n" id="s_nospace">0</div><div class="l">حرف بلا مسافات</div></div>
+<div class="stat"><div class="n" id="s_sent">0</div><div class="l">جملة</div></div>
+<div class="stat"><div class="n" id="s_para">0</div><div class="l">فقرة</div></div>
+<div class="stat"><div class="n" id="s_read">0</div><div class="l">دقيقة قراءة</div></div>
+</div>
+<div class="btns"><button class="btn btn-ghost" onclick="copyTxt(document.getElementById('txt').value,this)">نسخ النص</button>
+<button class="btn btn-ghost" onclick="document.getElementById('txt').value='';count()">مسح</button></div>
+<div class="err" id="err"></div>
+<div class="result" id="result"></div>
+</div>
+<div class="how"><h2>إزاي تستخدمها؟</h2><p>العداد بيشتغل وانت بتكتب مباشرة. وقت القراءة محسوب على متوسط ١٨٠ كلمة في الدقيقة للعربية.</p>
+<p style="margin-top:10px"><a href="../../index.html">← كل الأدوات</a></p></div>
+</div>
+<script>
+function showErr(m){var e=document.getElementById('err');e.textContent=m;e.classList.add('show');document.getElementById('result').classList.remove('show');}
+function showRes(h){var r=document.getElementById('result');r.innerHTML=h;r.classList.add('show');document.getElementById('err').classList.remove('show');}
+function copyTxt(t,btn){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='اتنسخ ✓';setTimeout(function(){btn.textContent=o},1500);}});}
+
+function count(){var t=document.getElementById('txt').value;var words=t.trim()?t.trim().split(/\s+/).length:0;document.getElementById('s_words').textContent=words;document.getElementById('s_chars').textContent=t.length;document.getElementById('s_nospace').textContent=t.replace(/\s/g,'').length;document.getElementById('s_sent').textContent=t.trim()?(t.match(/[.!؟?]+/g)||[]).length+(words?1:0)-(t.trim().match(/[.!؟?]$/) ? 1:0):0;document.getElementById('s_para').textContent=t.trim()?t.split(/\n\s*\n/).filter(function(x){return x.trim()}).length:0;document.getElementById('s_read').textContent=Math.max(0,Math.round(words/180))}
+document.getElementById('txt').addEventListener('input',count);count();
+
+</script>
+
+<footer><div class="wrap">
+<div class="brand">أدوات المطور العربي</div>
+<p style="margin-top:6px">أدوات مجانية مفتوحة المصدر — بتشتغل بالكامل في متصفحك، من غير سيرفر ومن غير ما بياناتك تخرج من جهازك.</p>
+<p style="margin-top:6px">© ORVNZA Studio ٢٠٢٦ — رخصة MIT · <a href="https://github.com/wahedelfar/arabic-dev-tools">المستودع على GitHub</a></p>
+</div></footer>
+</body>
+</html>

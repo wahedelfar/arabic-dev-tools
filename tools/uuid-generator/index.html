@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولّد UUID | أدوات المطور العربي</title>
+<meta name="description" content="ولّد معرّفات UUID v4 عشوائية آمنة لقواعد البيانات والـ APIs — واحد أو خمسين مرة واحدة.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مولّد UUID | أدوات المطور العربي">
+<meta property="og:description" content="ولّد معرّفات UUID v4 عشوائية آمنة لقواعد البيانات والـ APIs — واحد أو خمسين مرة واحدة.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../index.html">🧰 أدوات <span class="gold-text">المطور العربي</span></a>
+<a class="btn btn-ghost btn-sm" href="https://github.com/wahedelfar/arabic-dev-tools" target="_blank" rel="noopener">⭐ GitHub</a>
+</div></div>
+
+<div class="wrap">
+<div class="tool-head"><h1>مولّد UUID</h1><p>ولّد معرّفات UUID v4 عشوائية آمنة لقواعد البيانات والـ APIs — واحد أو خمسين مرة واحدة.</p></div>
+<div class="panel">
+<div class="row">
+<div><label>العدد</label><select id="cnt"><option>1</option><option selected>10</option><option>25</option><option>50</option></select></div>
+<div><label style="visibility:hidden">.</label><div class="checks"><label><input type="checkbox" id="up"> حروف كبيرة</label><label><input type="checkbox" id="nodash"> من غير شرطات</label></div></div>
+</div>
+<div class="btns"><button class="btn btn-gold" onclick="genUUID()">ولّد 🎲</button>
+<button class="btn btn-ghost" onclick="copyTxt(document.getElementById('uuids').value,this)">نسخ الكل</button></div>
+<textarea id="uuids" class="ltr" readonly style="min-height:200px"></textarea>
+<div class="err" id="err"></div>
+<div class="result" id="result"></div>
+</div>
+<div class="how"><h2>إزاي تستخدمها؟</h2><p>اضغط «ولّد» في أي وقت لمجموعة جديدة. كل معرّف فريد عمليًا — احتمال التكرار أقرب للمستحيل.</p>
+<p style="margin-top:10px"><a href="../../index.html">← كل الأدوات</a></p></div>
+</div>
+<script>
+function showErr(m){var e=document.getElementById('err');e.textContent=m;e.classList.add('show');document.getElementById('result').classList.remove('show');}
+function showRes(h){var r=document.getElementById('result');r.innerHTML=h;r.classList.add('show');document.getElementById('err').classList.remove('show');}
+function copyTxt(t,btn){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='اتنسخ ✓';setTimeout(function(){btn.textContent=o},1500);}});}
+
+function oneUUID(){if(crypto.randomUUID)return crypto.randomUUID();var b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;var h=Array.from(b,function(x){return x.toString(16).padStart(2,'0')}).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)}
+function genUUID(){var n=+document.getElementById('cnt').value;var out=[];for(var i=0;i<n;i++){var u=oneUUID();if(document.getElementById('nodash').checked)u=u.replace(/-/g,'');if(document.getElementById('up').checked)u=u.toUpperCase();out.push(u)}document.getElementById('uuids').value=out.join('\n');showRes('✅ اتولّد '+n+' معرّف')}
+genUUID();
+
+</script>
+
+<footer><div class="wrap">
+<div class="brand">أدوات المطور العربي</div>
+<p style="margin-top:6px">أدوات مجانية مفتوحة المصدر — بتشتغل بالكامل في متصفحك، من غير سيرفر ومن غير ما بياناتك تخرج من جهازك.</p>
+<p style="margin-top:6px">© ORVNZA Studio ٢٠٢٦ — رخصة MIT · <a href="https://github.com/wahedelfar/arabic-dev-tools">المستودع على GitHub</a></p>
+</div></footer>
+</body>
+</html>

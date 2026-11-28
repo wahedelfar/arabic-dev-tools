@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أدوات الروابط — ترميز وفك وتحليل | أدوات المطور العربي</title>
+<meta name="description" content="رمّز أي رابط فيه عربي لـ URL آمن، فك ترميز أي رابط، وحلّل مكوناته: الدومين والمسار والباراميترز.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="أدوات الروابط — ترميز وفك وتحليل | أدوات المطور العربي">
+<meta property="og:description" content="رمّز أي رابط فيه عربي لـ URL آمن، فك ترميز أي رابط، وحلّل مكوناته: الدومين والمسار والباراميترز.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../index.html">🧰 أدوات <span class="gold-text">المطور العربي</span></a>
+<a class="btn btn-ghost btn-sm" href="https://github.com/wahedelfar/arabic-dev-tools" target="_blank" rel="noopener">⭐ GitHub</a>
+</div></div>
+
+<div class="wrap">
+<div class="tool-head"><h1>أدوات الروابط — ترميز وفك وتحليل</h1><p>رمّز أي رابط فيه عربي لـ URL آمن، فك ترميز أي رابط، وحلّل مكوناته: الدومين والمسار والباراميترز.</p></div>
+<div class="panel">
+<label>الرابط أو النص</label>
+<textarea id="u_in" class="ltr" style="min-height:110px" placeholder="https://example.com/صفحة عربية؟بحث=كلمة"></textarea>
+<div class="btns">
+<button class="btn btn-gold" onclick="uEnc()">ترميز (Encode)</button>
+<button class="btn btn-gold" onclick="uDec()">فك الترميز (Decode)</button>
+<button class="btn btn-ghost" onclick="uParse()">تحليل الرابط 🔍</button>
+<button class="btn btn-ghost" onclick="copyTxt(document.getElementById('u_in').value,this)">نسخ</button>
+</div>
+<div id="uparsed"></div>
+<div class="err" id="err"></div>
+<div class="result" id="result"></div>
+</div>
+<div class="how"><h2>إزاي تستخدمها؟</h2><p>الروابط اللي فيها عربي بتتكسر لما تتبعت خام — رمّزها الأول. والتحليل بيوريك أي باراميترز تتبع (زي utm) مستخبية في الرابط.</p>
+<p style="margin-top:10px"><a href="../../index.html">← كل الأدوات</a></p></div>
+</div>
+<script>
+function showErr(m){var e=document.getElementById('err');e.textContent=m;e.classList.add('show');document.getElementById('result').classList.remove('show');}
+function showRes(h){var r=document.getElementById('result');r.innerHTML=h;r.classList.add('show');document.getElementById('err').classList.remove('show');}
+function copyTxt(t,btn){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='اتنسخ ✓';setTimeout(function(){btn.textContent=o},1500);}});}
+
+function uEnc(){var el=document.getElementById('u_in');if(!el.value.trim())return showErr('حط رابط الأول');el.value=encodeURI(el.value.trim());showRes('✅ اترمّز — الرابط بقى آمن للمشاركة')}
+function uDec(){var el=document.getElementById('u_in');if(!el.value.trim())return showErr('حط رابط الأول');try{el.value=decodeURIComponent(el.value.trim());showRes('✅ اتفك ترميزه')}catch(e){showErr('الترميز مش سليم')}}
+function uParse(){var v=document.getElementById('u_in').value.trim();if(!v)return showErr('حط رابط الأول');try{var u=new URL(v);var h='<table><tr><th>المكوّن</th><th>القيمة</th></tr>';h+='<tr><td>البروتوكول</td><td class="ltr" style="text-align:left">'+u.protocol+'</td></tr>';h+='<tr><td>الدومين</td><td class="ltr" style="text-align:left">'+u.hostname+'</td></tr>';h+='<tr><td>المسار</td><td class="ltr" style="text-align:left">'+decodeURIComponent(u.pathname)+'</td></tr>';u.searchParams.forEach(function(val,k){h+='<tr><td>باراميتر: '+k+'</td><td>'+val+'</td></tr>'});h+='</table>';document.getElementById('uparsed').innerHTML=h;showRes('✅ اتحلّل الرابط')}catch(e){showErr('ده مش رابط كامل سليم — لازم يبدأ بـ http:// أو https://')}}
+
+</script>
+
+<footer><div class="wrap">
+<div class="brand">أدوات المطور العربي</div>
+<p style="margin-top:6px">أدوات مجانية مفتوحة المصدر — بتشتغل بالكامل في متصفحك، من غير سيرفر ومن غير ما بياناتك تخرج من جهازك.</p>
+<p style="margin-top:6px">© ORVNZA Studio ٢٠٢٦ — رخصة MIT · <a href="https://github.com/wahedelfar/arabic-dev-tools">المستودع على GitHub</a></p>
+</div></footer>
+</body>
+</html>

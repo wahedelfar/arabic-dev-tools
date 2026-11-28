@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أدوات النص العربي | أدوات المطور العربي</title>
+<meta name="description" content="نضّف أي نص عربي: شيل التشكيل والتطويل، وحّد الهمزات والألفات، وحوّل الأرقام بين العربية والإنجليزية.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="أدوات النص العربي | أدوات المطور العربي">
+<meta property="og:description" content="نضّف أي نص عربي: شيل التشكيل والتطويل، وحّد الهمزات والألفات، وحوّل الأرقام بين العربية والإنجليزية.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../index.html">🧰 أدوات <span class="gold-text">المطور العربي</span></a>
+<a class="btn btn-ghost btn-sm" href="https://github.com/wahedelfar/arabic-dev-tools" target="_blank" rel="noopener">⭐ GitHub</a>
+</div></div>
+
+<div class="wrap">
+<div class="tool-head"><h1>أدوات النص العربي</h1><p>نضّف أي نص عربي: شيل التشكيل والتطويل، وحّد الهمزات والألفات، وحوّل الأرقام بين العربية والإنجليزية.</p></div>
+<div class="panel">
+<label>النص</label>
+<textarea id="a_in" style="min-height:170px" placeholder="الصق النص العربي هنا…"></textarea>
+<div class="btns">
+<button class="btn btn-gold" onclick="doTxt('dia')">إزالة التشكيل</button>
+<button class="btn btn-gold" onclick="doTxt('tat')">إزالة التطويل ـ</button>
+<button class="btn btn-gold" onclick="doTxt('norm')">توحيد الهمزات والألفات</button>
+<button class="btn btn-ghost" onclick="doTxt('toAr')">الأرقام ← عربية ٠١٢٣</button>
+<button class="btn btn-ghost" onclick="doTxt('toEn')">الأرقام ← إنجليزية 0123</button>
+<button class="btn btn-ghost" onclick="copyTxt(document.getElementById('a_in').value,this)">نسخ النص</button>
+</div>
+<div id="ainfo" style="color:var(--muted)"></div>
+<div class="err" id="err"></div>
+<div class="result" id="result"></div>
+</div>
+<div class="how"><h2>إزاي تستخدمها؟</h2><p>الأزرار بتعدّل النص في مكانه عشان تكمل شغل عليه. «توحيد الهمزات» بيحوّل إ/أ/آ إلى ا، وة إلى ه، وى إلى ي — مفيد لتنضيف الداتا قبل البحث أو الفرز.</p>
+<p style="margin-top:10px"><a href="../../index.html">← كل الأدوات</a></p></div>
+</div>
+<script>
+function showErr(m){var e=document.getElementById('err');e.textContent=m;e.classList.add('show');document.getElementById('result').classList.remove('show');}
+function showRes(h){var r=document.getElementById('result');r.innerHTML=h;r.classList.add('show');document.getElementById('err').classList.remove('show');}
+function copyTxt(t,btn){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='اتنسخ ✓';setTimeout(function(){btn.textContent=o},1500);}});}
+
+function doTxt(kind){var el=document.getElementById('a_in');var t=el.value;if(!t)return showErr('الصق نص الأول');var before=t.length;if(kind==='dia')t=t.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'');if(kind==='tat')t=t.replace(/\u0640+/g,'');if(kind==='norm')t=t.replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');if(kind==='toAr')t=t.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]});if(kind==='toEn')t=t.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)});el.value=t;document.getElementById('ainfo').textContent='اتعدّل النص في مكانه ('+before+' ← '+t.length+' حرف)';showRes('✅ تمام — النص اتعدّل في مكانه، انسخه من فوق')}
+
+</script>
+
+<footer><div class="wrap">
+<div class="brand">أدوات المطور العربي</div>
+<p style="margin-top:6px">أدوات مجانية مفتوحة المصدر — بتشتغل بالكامل في متصفحك، من غير سيرفر ومن غير ما بياناتك تخرج من جهازك.</p>
+<p style="margin-top:6px">© ORVNZA Studio ٢٠٢٦ — رخصة MIT · <a href="https://github.com/wahedelfar/arabic-dev-tools">المستودع على GitHub</a></p>
+</div></footer>
+</body>
+</html>

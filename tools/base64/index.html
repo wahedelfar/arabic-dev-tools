@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تشفير وفك تشفير Base64 | أدوات المطور العربي</title>
+<meta name="description" content="حوّل أي نص عربي أو إنجليزي إلى Base64 وارجع فكّه — بدعم كامل للحروف العربية (UTF-8).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تشفير وفك تشفير Base64 | أدوات المطور العربي">
+<meta property="og:description" content="حوّل أي نص عربي أو إنجليزي إلى Base64 وارجع فكّه — بدعم كامل للحروف العربية (UTF-8).">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../index.html">🧰 أدوات <span class="gold-text">المطور العربي</span></a>
+<a class="btn btn-ghost btn-sm" href="https://github.com/wahedelfar/arabic-dev-tools" target="_blank" rel="noopener">⭐ GitHub</a>
+</div></div>
+
+<div class="wrap">
+<div class="tool-head"><h1>تشفير وفك تشفير Base64</h1><p>حوّل أي نص عربي أو إنجليزي إلى Base64 وارجع فكّه — بدعم كامل للحروف العربية (UTF-8).</p></div>
+<div class="panel">
+<label>النص الأصلي</label>
+<textarea id="b_in" placeholder="اكتب النص هنا…"></textarea>
+<div class="btns">
+<button class="btn btn-gold" onclick="enc()">تشفير إلى Base64 ↓</button>
+<button class="btn btn-gold" onclick="dec()">فك التشفير ↑</button>
+<button class="btn btn-ghost" onclick="copyTxt(document.getElementById('b_out').value,this)">نسخ النتيجة</button>
+</div>
+<label>النتيجة</label>
+<textarea id="b_out" class="ltr" readonly></textarea>
+<div class="err" id="err"></div>
+<div class="result" id="result"></div>
+</div>
+<div class="how"><h2>إزاي تستخدمها؟</h2><p>الصق النص واضغط تشفير، أو الصق أي Base64 واضغط فك. الأدوات الجاهزة التانية بتكسر العربي — دي بتتعامل معاه صح بترميز UTF-8.</p>
+<p style="margin-top:10px"><a href="../../index.html">← كل الأدوات</a></p></div>
+</div>
+<script>
+function showErr(m){var e=document.getElementById('err');e.textContent=m;e.classList.add('show');document.getElementById('result').classList.remove('show');}
+function showRes(h){var r=document.getElementById('result');r.innerHTML=h;r.classList.add('show');document.getElementById('err').classList.remove('show');}
+function copyTxt(t,btn){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='اتنسخ ✓';setTimeout(function(){btn.textContent=o},1500);}});}
+
+function enc(){var t=document.getElementById('b_in').value;if(!t)return showErr('اكتب نص الأول');try{document.getElementById('b_out').value=btoa(String.fromCharCode.apply(null,new TextEncoder().encode(t)));showRes('✅ اتشفّر')}catch(e){showErr('حصل خطأ: '+e.message)}}
+function dec(){var t=document.getElementById('b_in').value.trim();if(!t)return showErr('حط نص Base64 الأول');try{var bin=atob(t);var bytes=Uint8Array.from(bin,function(c){return c.charCodeAt(0)});document.getElementById('b_out').value=new TextDecoder().decode(bytes);showRes('✅ اتفك')}catch(e){showErr('ده مش Base64 سليم')}}
+
+</script>
+
+<footer><div class="wrap">
+<div class="brand">أدوات المطور العربي</div>
+<p style="margin-top:6px">أدوات مجانية مفتوحة المصدر — بتشتغل بالكامل في متصفحك، من غير سيرفر ومن غير ما بياناتك تخرج من جهازك.</p>
+<p style="margin-top:6px">© ORVNZA Studio ٢٠٢٦ — رخصة MIT · <a href="https://github.com/wahedelfar/arabic-dev-tools">المستودع على GitHub</a></p>
+</div></footer>
+</body>
+</html>

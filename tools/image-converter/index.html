@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محوّل الصور إلى WebP وضاغط الصور | أدوات المطور العربي</title>
+<meta name="description" content="حوّل صورك إلى WebP أو PNG أو JPEG وقلّل حجمها لحد ٨٠٪ — صورتك ما بتخرجش من جهازك أبدًا.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="محوّل الصور إلى WebP وضاغط الصور | أدوات المطور العربي">
+<meta property="og:description" content="حوّل صورك إلى WebP أو PNG أو JPEG وقلّل حجمها لحد ٨٠٪ — صورتك ما بتخرجش من جهازك أبدًا.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../index.html">🧰 أدوات <span class="gold-text">المطور العربي</span></a>
+<a class="btn btn-ghost btn-sm" href="https://github.com/wahedelfar/arabic-dev-tools" target="_blank" rel="noopener">⭐ GitHub</a>
+</div></div>
+
+<div class="wrap">
+<div class="tool-head"><h1>محوّل الصور إلى WebP وضاغط الصور</h1><p>حوّل صورك إلى WebP أو PNG أو JPEG وقلّل حجمها لحد ٨٠٪ — صورتك ما بتخرجش من جهازك أبدًا.</p></div>
+<div class="panel">
+<div class="drop" id="drop">📷 اضغط هنا واختار صورة — أو اسحبها وسيبها هنا
+<input type="file" id="file" accept="image/*" style="display:none"></div>
+<div class="row">
+<div><label>الصيغة</label><select id="fmt"><option value="image/webp">WebP (الأصغر)</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select></div>
+<div><label>الجودة: <span id="qv">85</span>٪</label><input type="range" id="quality" min="10" max="100" value="85"></div>
+</div>
+<div class="btns"><button class="btn btn-gold" onclick="convert()">حوّل الصورة</button>
+<a class="btn btn-ghost" id="dl" style="display:none" download>تحميل النتيجة ⬇</a></div>
+<div id="imginfo" style="color:var(--muted)"></div>
+<div style="text-align:center;margin-top:12px"><img id="prev" class="preview" style="display:none;max-height:320px;margin:0 auto"></div>
+<div class="err" id="err"></div>
+<div class="result" id="result"></div>
+</div>
+<div class="how"><h2>إزاي تستخدمها؟</h2><p>اختار صورة من جهازك، حدد الصيغة والجودة، واضغط تحويل. WebP بجودة ٨٥٪ بيدي أصغر حجم من غير فرق يتشاف — مثالي لمواقع الويب والمتاجر.</p>
+<p style="margin-top:10px"><a href="../../index.html">← كل الأدوات</a></p></div>
+</div>
+<script>
+function showErr(m){var e=document.getElementById('err');e.textContent=m;e.classList.add('show');document.getElementById('result').classList.remove('show');}
+function showRes(h){var r=document.getElementById('result');r.innerHTML=h;r.classList.add('show');document.getElementById('err').classList.remove('show');}
+function copyTxt(t,btn){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='اتنسخ ✓';setTimeout(function(){btn.textContent=o},1500);}});}
+
+var imgObj=null,imgName='image';
+var drop=document.getElementById('drop'),fileIn=document.getElementById('file');
+drop.addEventListener('click',function(){fileIn.click()});
+drop.addEventListener('dragover',function(e){e.preventDefault()});
+drop.addEventListener('drop',function(e){e.preventDefault();if(e.dataTransfer.files.length)loadFile(e.dataTransfer.files[0])});
+fileIn.addEventListener('change',function(){if(fileIn.files.length)loadFile(fileIn.files[0])});
+document.getElementById('quality').addEventListener('input',function(){document.getElementById('qv').textContent=this.value});
+function fmtSize(b){return b>1048576?(b/1048576).toFixed(2)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
+function loadFile(f){imgName=f.name.replace(/\.[^.]+$/,'');var url=URL.createObjectURL(f);var im=new Image();im.onload=function(){imgObj=im;var p=document.getElementById('prev');p.src=url;p.style.display='block';document.getElementById('imginfo').textContent='الأصل: '+f.name+' — '+im.naturalWidth+'×'+im.naturalHeight+' — '+fmtSize(f.size);showRes('✅ الصورة اتحمّلت — اضغط «حوّل الصورة»')};im.src=url}
+function convert(){if(!imgObj)return showErr('اختار صورة الأول');var type=document.getElementById('fmt').value;var q=+document.getElementById('quality').value/100;var cv=document.createElement('canvas');cv.width=imgObj.naturalWidth;cv.height=imgObj.naturalHeight;var ctx=cv.getContext('2d');if(type==='image/jpeg'){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height)}ctx.drawImage(imgObj,0,0);cv.toBlob(function(blob){if(!blob)return showErr('المتصفح مش بيدعم الصيغة دي');var ext=type==='image/webp'?'webp':(type==='image/png'?'png':'jpg');var a=document.getElementById('dl');a.href=URL.createObjectURL(blob);a.download=imgName+'.'+ext;a.style.display='inline-block';showRes('✅ اتحوّلت: <b>'+fmtSize(blob.size)+'</b> — اضغط «تحميل النتيجة»')},type,q)}
+
+</script>
+
+<footer><div class="wrap">
+<div class="brand">أدوات المطور العربي</div>
+<p style="margin-top:6px">أدوات مجانية مفتوحة المصدر — بتشتغل بالكامل في متصفحك، من غير سيرفر ومن غير ما بياناتك تخرج من جهازك.</p>
+<p style="margin-top:6px">© ORVNZA Studio ٢٠٢٦ — رخصة MIT · <a href="https://github.com/wahedelfar/arabic-dev-tools">المستودع على GitHub</a></p>
+</div></footer>
+</body>
+</html>

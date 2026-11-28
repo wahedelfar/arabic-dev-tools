@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولّد كلمات المرور القوية | أدوات المطور العربي</title>
+<meta name="description" content="اعمل كلمات مرور عشوائية آمنة بأي طول وتركيبة — التوليد بيتم بتشفير المتصفح نفسه.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مولّد كلمات المرور القوية | أدوات المطور العربي">
+<meta property="og:description" content="اعمل كلمات مرور عشوائية آمنة بأي طول وتركيبة — التوليد بيتم بتشفير المتصفح نفسه.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../../index.html">🧰 أدوات <span class="gold-text">المطور العربي</span></a>
+<a class="btn btn-ghost btn-sm" href="https://github.com/wahedelfar/arabic-dev-tools" target="_blank" rel="noopener">⭐ GitHub</a>
+</div></div>
+
+<div class="wrap">
+<div class="tool-head"><h1>مولّد كلمات المرور القوية</h1><p>اعمل كلمات مرور عشوائية آمنة بأي طول وتركيبة — التوليد بيتم بتشفير المتصفح نفسه.</p></div>
+<div class="panel">
+<label>كلمة المرور</label>
+<div class="row"><div style="flex:3"><input type="text" id="pw" class="ltr" readonly></div>
+<div style="flex:1"><button class="btn btn-ghost" style="width:100%" onclick="copyTxt(document.getElementById('pw').value,this)">نسخ 📋</button></div></div>
+<label>الطول: <span id="lenv">16</span> حرف</label>
+<input type="range" id="len" min="6" max="64" value="16">
+<div class="checks">
+<label><input type="checkbox" id="c_up" checked> حروف كبيرة ABC</label>
+<label><input type="checkbox" id="c_low" checked> حروف صغيرة abc</label>
+<label><input type="checkbox" id="c_num" checked> أرقام 123</label>
+<label><input type="checkbox" id="c_sym" checked> رموز #$&</label>
+</div>
+<div class="btns"><button class="btn btn-gold" onclick="gen()">ولّد كلمة مرور جديدة 🔐</button></div>
+<div id="strength" style="color:var(--muted)"></div>
+<div class="err" id="err"></div>
+<div class="result" id="result"></div>
+</div>
+<div class="how"><h2>إزاي تستخدمها؟</h2><p>١٦ حرفًا بكل الأنواع بيخلي كلمة المرور شبه مستحيلة التخمين. استخدم كلمة مختلفة لكل حساب، واحفظهم في مدير كلمات مرور.</p>
+<p style="margin-top:10px"><a href="../../index.html">← كل الأدوات</a></p></div>
+</div>
+<script>
+function showErr(m){var e=document.getElementById('err');e.textContent=m;e.classList.add('show');document.getElementById('result').classList.remove('show');}
+function showRes(h){var r=document.getElementById('result');r.innerHTML=h;r.classList.add('show');document.getElementById('err').classList.remove('show');}
+function copyTxt(t,btn){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='اتنسخ ✓';setTimeout(function(){btn.textContent=o},1500);}});}
+
+function gen(){var sets='';if(document.getElementById('c_low').checked)sets+='abcdefghjkmnpqrstuvwxyz';if(document.getElementById('c_up').checked)sets+='ABCDEFGHJKMNPQRSTUVWXYZ';if(document.getElementById('c_num').checked)sets+='23456789';if(document.getElementById('c_sym').checked)sets+='!@#$%^&*()-_=+';if(!sets)return showErr('اختار نوع حروف واحد على الأقل');var len=+document.getElementById('len').value;var arr=new Uint32Array(len);crypto.getRandomValues(arr);var out='';for(var i=0;i<len;i++)out+=sets[arr[i]%sets.length];document.getElementById('pw').value=out;var bits=Math.round(len*Math.log2(sets.length));document.getElementById('strength').textContent='قوة التشفير التقريبية: '+bits+' بت — '+(bits<50?'ضعيفة':bits<80?'كويسة':bits<110?'قوية':'ممتازة 🔒');document.getElementById('result').classList.remove('show');document.getElementById('err').classList.remove('show')}
+document.getElementById('len').addEventListener('input',function(){document.getElementById('lenv').textContent=this.value;gen()});
+document.querySelectorAll('input[type=checkbox]').forEach(function(c){c.addEventListener('change',gen)});
+gen();
+
+</script>
+
+<footer><div class="wrap">
+<div class="brand">أدوات المطور العربي</div>
+<p style="margin-top:6px">أدوات مجانية مفتوحة المصدر — بتشتغل بالكامل في متصفحك، من غير سيرفر ومن غير ما بياناتك تخرج من جهازك.</p>
+<p style="margin-top:6px">© ORVNZA Studio ٢٠٢٦ — رخصة MIT · <a href="https://github.com/wahedelfar/arabic-dev-tools">المستودع على GitHub</a></p>
+</div></footer>
+</body>
+</html>
