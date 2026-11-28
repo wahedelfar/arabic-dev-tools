@@ -105,7 +105,10 @@ const DATA = {"wudu": [{"img": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 document.getElementById('coverImg').src = DATA.cover;
 function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='ar-EG'; u.rate=.82; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
 let _au=null;
-function playClip(src){ if(!src) return false; try{ if(_au){ _au.pause(); } _au=new Audio(src); const p=_au.play(); if(p&&p.catch) p.catch(()=>{}); return true; }catch(e){ return false; } }
+function _soundHelp(src){ let b=document.getElementById('sndHelp'); if(!b){ b=document.createElement('div'); b.id='sndHelp'; b.style.cssText='position:fixed;inset-inline:12px;bottom:12px;z-index:99;background:#fff;border:2px solid #f2604c;border-radius:16px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.25)'; b.innerHTML='<b style="color:#f2604c">🔇 المتصفح حاظر الصوت على الصفحة دي</b><p style="margin:6px 0;font-size:14px">للسماح: دوس أيقونة القفل 🔒 في شريط العنوان فوق ← إعدادات الموقع ← الصوت ← سماح، وبعدين ارجع دوس زرار الصوت. أو شغّل الصوت من المشغّل الجاهز ده:</p><audio id="sndNative" controls style="width:100%"></audio><button id="sndOk" style="margin-top:8px;font-family:inherit;font-weight:700;border:none;border-radius:999px;padding:8px 16px;background:#0ea5a4;color:#fff">تمام</button>'; document.body.appendChild(b); document.getElementById('sndOk').onclick=()=>b.remove(); } const n=document.getElementById('sndNative'); if(n&&src){ n.src=src; } }
+function playClip(src){ if(!src) return false; try{ if(!_au){ _au=new Audio(); _au.preload='auto'; } _au.pause(); _au.src=src; _au.onerror=()=>_soundHelp(src); const p=_au.play(); if(p&&p.catch) p.catch(()=>_soundHelp(src)); return true; }catch(e){ _soundHelp(src); return false; } }
+document.addEventListener('pointerdown', function _prime(){ if(!_au){ _au=new Audio(); _au.preload='auto'; } document.removeEventListener('pointerdown', _prime); });
+
 function show(id){ ['home','flowScr','quizScr','timesScr','duasScr','adabScr'].forEach(s=>document.getElementById(s).classList.toggle('hidden', s!==id)); window.scrollTo(0,0); }
 let flow='wudu', fi=0;
 function startFlow(f){ flow=f; fi=0; renderFlow(); show('flowScr'); }
